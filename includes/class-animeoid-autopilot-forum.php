@@ -1,0 +1,59 @@
+<?php
+if(!defined('ABSPATH')){exit;}
+final class Animeoid_Autopilot_Forum {
+ public static function ready(): void {if(!function_exists('WPF')||!WPF()->is_installed())throw new RuntimeException('This needs the wpForo forum plugin, installed and activated. It is not active on this site.');if(!WPF()->forum||!WPF()->topic)WPF()->init();}
+ public static function fresh(): void {if(function_exists('WPF')&&WPF()->ram_cache){WPF()->ram_cache->reset();if(WPF()->forum)WPF()->forum->reset();if(WPF()->topic)WPF()->topic->reset();}}
+ public static function as_author(callable $call) {
+  self::ready();$previous=get_current_user_id();$author=Animeoid_Autopilots::author_id();if(!$author)throw new RuntimeException('No forum author is set. Choose the autopilot owner (and optionally a forum author) under Tools → Autopilots.');
+  wp_set_current_user($author);WPF()->member->init_current_user();WPF()->current_user_accesses=WPF()->perm->get_forum_accesses_by_usergroup();try{return $call();}finally{wp_set_current_user($previous);WPF()->member->init_current_user();WPF()->current_user_accesses=WPF()->perm->get_forum_accesses_by_usergroup();}
+ }
+ public static function forum($value): array {self::ready();$forum=is_numeric($value)?WPF()->forum->get_forum((int)$value):WPF()->forum->get_forum(['slug'=>sanitize_title($value)]);if(!$forum)throw new RuntimeException('Forum not found.');return $forum;}
+ public static function dispatch(string $name,array $args) {
+  self::ready();$s=Animeoid_Autopilots::settings();
+  if($name==='wpforo_list_topics'){$forum=self::forum($args['forum']);$topics=WPF()->topic->get_topics(['forumid'=>$forum['forumid'],'row_count'=>min(100,max(1,(int)($args['limit']??20))),'offset'=>max(0,(int)($args['offset']??0))]);return ['items'=>array_map(static fn($t)=>array_intersect_key($t,array_flip(['topicid','first_postid','forumid','title','slug','type','closed','status','meta_desc'])),(array)$topics)];}
+  if(empty($args['confirm']))return new WP_Error('confirmation_required','Set confirm=true for this exact write.');
+  $isforum=in_array($name,['wpforo_create_forum','wpforo_update_forum'],true);
+  if($isforum||!$s['forum']['enabled']){$approved=Animeoid_Control_Extension_Safety::approve($name,$args);if(is_wp_error($approved))return $approved;}
+  if($isforum)return self::as_author(static function()use($name,$args){$data=array_intersect_key($args,array_flip(['title','slug','parentid','description','meta_desc','icon','color','is_cat','layout']));if($name==='wpforo_update_forum'){$old=self::forum($args['forum_id']);$old['permission']=maybe_unserialize($old['permissions']??[]);$data=array_merge($old,$data);$id=WPF()->forum->edit(wp_slash($data));}else{$data+=['layout'=>4];$id=WPF()->forum->add(wp_slash($data));}if(!$id)throw new RuntimeException('wpForo refused the forum operation.');wpforo_clean_cache('forum',(int)$id);self::fresh();Animeoid_Autopilots::audit($name,'saved',['id'=>(int)$id]);return ['forum_id'=>(int)$id];});
+  return self::topic($name,$args,'connected_ai',false);
+ }
+ public static function topic(string $name,array $args,string $origin,bool $internal=true) {
+  self::ready();$s=Animeoid_Autopilots::settings();$create=$name==='wpforo_create_topic';$old=$create?null:WPF()->topic->get_topic((int)$args['topic_id'],false);if(!$create&&!$old)throw new RuntimeException('Topic not found.');
+  $forum=self::forum($create?$args['forum']:$old['forumid']);
+  if(($internal||$s['forum']['enabled'])&&!in_array($forum['slug'],$s['forums'],true))throw new RuntimeException('Forum is outside the owner allowlist.');
+  if($internal&&!$s['forum']['enabled'])throw new RuntimeException('Forum Autopilot is off.');
+  $title=sanitize_text_field($args['title']??($old['title']??''));if(!$title||mb_strlen($title)>120)throw new RuntimeException('Topic title must be 1–120 characters.');
+  $body=$args['body']??($old?WPF()->post->get_post($old['first_postid'])['body']:'');$sources=$args['_sources']??[];
+  foreach(($args['source_urls']??[])as$url){if(!Animeoid_Autopilot_Content::url_allowed($url))throw new RuntimeException('Source URL not allowed.');$sources[]=['url'=>$url,'text'=>Animeoid_Autopilot_Content::fetch($url)];}
+  Animeoid_Autopilot_Content::validate($body,'forum',$sources);
+  $slug=sanitize_title($args['slug']??$title);$meta=sanitize_text_field($args['meta_desc']??($old['meta_desc']??''));if(mb_strlen($meta)>155)throw new RuntimeException('Meta description exceeds 155 characters.');
+  return Animeoid_Control_Extension_Safety::locked('autopilot-topics',static function()use($name,$args,$origin,$internal,$create,$old,$forum,$title,$body,$slug,$meta,$s){
+   if($create&&WPF()->topic->get_topic(['slug'=>$slug],false))throw new RuntimeException('Duplicate topic slug.');
+   $cfg=$s['forum'];if($origin!=='forum'&&isset($s[$origin])&&is_array($s[$origin])){$cfg['dry_run']=$cfg['dry_run']||$s[$origin]['dry_run'];$cfg['review_mode']=$cfg['review_mode']||$s[$origin]['review_mode'];}$s['forum']=$cfg;if(($internal||$cfg['enabled'])&&!empty($cfg['dry_run'])){$draft=['dry_run'=>true,'title'=>$title,'body'=>$body,'forum'=>$forum['slug'],'origin'=>$origin];Animeoid_Autopilots::audit('topic','dry_run',$draft);Animeoid_Autopilots::mail('Forum draft',$draft);return $draft;}
+   // Review edits are proposed by email; existing published text is never replaced silently.
+   if(!$create&&($internal||$cfg['enabled'])&&!empty($cfg['review_mode'])){$proposal=['before_sha256'=>hash('sha256',serialize([$old,WPF()->post->get_post($old['first_postid'])['body']])),'topic_id'=>(int)$old['topicid'],'title'=>$title,'body'=>$body,'meta_desc'=>$meta,'sticky'=>$args['sticky']??(bool)$old['type'],'closed'=>$args['closed']??(bool)$old['closed']];$id=absint($old['topicid']);update_option('animeoid_ap_edit_'.$id,$proposal,false);$url=Animeoid_Autopilots::action_url('edit',$id,'publish');Animeoid_Autopilots::audit('topic_edit','review',['id'=>$id,'review_url'=>$url]);Animeoid_Autopilots::mail('Review forum edit',['proposal'=>$proposal,'review_url'=>$url]);return ['review_required'=>true,'topic_id'=>$id,'review_url'=>$url];}
+   return Animeoid_Autopilots::counter($create?'topics':'edits',(int)$s[$create?'topic_cap':'edit_cap'],static function()use($args,$origin,$create,$old,$forum,$title,$body,$slug,$meta,$s,$internal){return self::as_author(static function()use($args,$origin,$create,$old,$forum,$title,$body,$slug,$meta,$s,$internal){
+    $data=['title'=>$title,'body'=>wp_slash($body),'type'=>(int)($args['sticky']??($old['type']??0))];
+    if($create){$data+=['forumid'=>(int)$forum['forumid'],'slug'=>$slug,'userid'=>Animeoid_Autopilots::author_id(),'meta_desc'=>$meta,'status'=>(int)(($internal||$s['forum']['enabled'])&&!empty($s['forum']['review_mode']))];$force_review=static function($native)use($data){if(!empty($data['status']))$native['status']=1;return $native;};add_filter('wpforo_add_topic_data_filter',$force_review,PHP_INT_MAX);try{$id=WPF()->topic->add($data);}finally{remove_filter('wpforo_add_topic_data_filter',$force_review,PHP_INT_MAX);}}else{$data['topicid']=(int)$old['topicid'];$id=WPF()->topic->edit($data);}
+    if(!$id)throw new RuntimeException('wpForo refused the topic operation: '.wp_strip_all_tags(WPF()->notice->get_notices())); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- exception messages are returned as JSON tool errors or escaped where shown in HTML.
+    // wpForo 3.2.2 exposes no meta-description setter; body/title go through edit(), SEO is a narrow native-db update.
+    if(!$create&&isset($args['meta_desc'])){if(false===WPF()->db->update(WPF()->tables->topics,['meta_desc'=>$meta],['topicid'=>(int)$id],['%s'],['%d']))throw new RuntimeException('Topic saved but SEO metadata failed.');}
+    if(isset($args['closed'])){$args['closed']?WPF()->topic->close($id):WPF()->topic->open($id);}
+    wpforo_clean_cache('topic-first-post',$id);self::fresh();$t=WPF()->topic->get_topic((int)$id,false);$url=WPF()->topic->get_url($t);update_option('animeoid_ap_topic_'.$id,['origin'=>$origin,'time'=>time()],false);
+    $result=['topic_id'=>(int)$id,'post_id'=>(int)$t['first_postid'],'url'=>$url,'status'=>(int)$t['status'],'undo_url'=>Animeoid_Autopilots::action_url('topic',(int)$id,'unpublish')];if($t['status'])$result['publish_url']=Animeoid_Autopilots::action_url('topic',(int)$id,'publish');Animeoid_Autopilots::audit($create?'topic_create':'topic_edit','saved',$result+['id'=>(int)$id,'origin'=>$origin]);Animeoid_Autopilots::mail('Forum '.($create?'topic':'edit'),$result);return $result;
+   });});
+  });
+ }
+ public static function set_status(int $id,int $status): void {self::as_author(static function()use($id,$status){$t=WPF()->topic->get_topic($id,false);if(!$t)throw new RuntimeException('Topic missing.');if(!WPF()->topic->set_status($id,$status))throw new RuntimeException('wpForo moderation failed.');if(method_exists(WPF()->post,'set_status'))WPF()->post->set_status($t['first_postid'],$status);wpforo_clean_cache('topic',$id,['forumid'=>(int)($t['forumid']??0),'first_postid'=>(int)($t['first_postid']??0)]);self::fresh();});}
+ public static function apply_edit(int $id): void {
+  $proposal=get_option('animeoid_ap_edit_'.$id);if(!is_array($proposal))throw new RuntimeException('Edit proposal missing.');self::fresh();$current=WPF()->topic->get_topic($id,false);$body=WPF()->post->get_post($current['first_postid'])['body'];if(!hash_equals($proposal['before_sha256']??'',hash('sha256',serialize([$current,$body]))))throw new RuntimeException('Topic changed while this edit awaited review.');Animeoid_Autopilot_Content::validate($proposal['body'],'forum');
+  Animeoid_Autopilots::counter('edits',(int)Animeoid_Autopilots::settings()['edit_cap'],static fn()=>self::as_author(static function()use($proposal,$id){if(!WPF()->topic->edit(['topicid'=>$id,'title'=>$proposal['title'],'body'=>wp_slash($proposal['body']),'type'=>(int)$proposal['sticky']]))throw new RuntimeException('Native edit refused.');WPF()->db->update(WPF()->tables->topics,['meta_desc'=>$proposal['meta_desc']],['topicid'=>$id]);$proposal['closed']?WPF()->topic->close($id):WPF()->topic->open($id);wpforo_clean_cache('topic-first-post',$id);self::fresh();}));delete_option('animeoid_ap_edit_'.$id);
+ }
+ public static function setup(): array {
+  return self::as_author(static function(){return Animeoid_Control_Extension_Safety::locked('forum-setup',static function(){
+   $preset=Animeoid_Autopilots::settings();$rows=apply_filters('animeoid_autopilot_forum_structure',null,$preset);$rows=is_array($rows)?$rows:array_map(static fn($slug)=>[ucwords(str_replace(['-','_'],' ',$slug)),sanitize_title($slug),0,'fas fa-comments','#8b9cff','',0,0],array_slice((array)$preset['forums'],0,30));$out=[];$ids=[];
+   foreach($rows as[$title,$slug,$parent,$icon,$color,$desc,$category,$rename]){$exists=WPF()->forum->get_forum(['slug'=>$slug]);if($exists){$ids[$slug]=(int)$exists['forumid'];$out[]=['slug'=>$slug,'result'=>'skipped','id'=>$ids[$slug]];continue;}$data=['title'=>$title,'slug'=>$slug,'parentid'=>$parent?($ids[$parent]??0):0,'icon'=>$icon,'color'=>$color,'description'=>$desc,'meta_desc'=>mb_substr($desc,0,155),'is_cat'=>$category,'layout'=>4];$old=$rename?WPF()->forum->get_forum($rename):null;if($old){$old['permission']=maybe_unserialize($old['permissions']??[]);$id=WPF()->forum->edit(wp_slash(array_merge($old,$data)));}else{$id=WPF()->forum->add(wp_slash($data));}if(!$id)throw new RuntimeException('Forum setup stopped at '.$slug);self::fresh();$ids[$slug]=(int)$id;$out[]=['slug'=>$slug,'result'=>$old?'renamed':'created','id'=>(int)$id];Animeoid_Autopilots::audit('forum_setup','saved',['slug'=>$slug,'id'=>(int)$id]);} // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- exception messages are returned as JSON tool errors or escaped where shown in HTML.
+   wpforo_clean_cache('forum');self::fresh();return $out;
+  });});
+ }
+}

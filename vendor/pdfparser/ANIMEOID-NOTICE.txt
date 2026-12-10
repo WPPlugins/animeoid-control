@@ -1,0 +1,2 @@
+Smalot PdfParser 2.12.5, LGPL-3.0. Original project: https://github.com/smalot/pdfparser
+Modified for namespace isolation: Smalot\PdfParser => AnimeoidVendor\Smalot\PdfParser. Source files and license are bundled. Native mbstring is required instead of the optional Symfony polyfill.

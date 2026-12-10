@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animeoid approval</title><style>
+:root{color-scheme:light dark}body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px;color:light-dark(#20251f,#eee);background:light-dark(#fff,#20251f)}h1{font-size:18px;margin:0 0 4px}h2{font-size:16px;margin:0 0 6px}p{margin:6px 0}ul{padding-left:20px;margin:6px 0;overflow-wrap:anywhere}.item{border:1px solid light-dark(#d6d9d4,#444);border-radius:10px;padding:12px;margin:12px 0}.undo{font-size:13px;opacity:.85}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}button{font:inherit;padding:10px 18px;border:1px solid #777;border-radius:8px;cursor:pointer;min-height:44px;background:transparent;color:inherit}button.yes{background:#1f6f3f;border-color:#1f6f3f;color:#fff}button.all{background:#20251f;border-color:#20251f;color:#fff}button:disabled{opacity:.5;cursor:default}.state{font-weight:600;margin-top:8px}a{color:inherit}small{display:block;opacity:.75;margin-top:10px}[hidden]{display:none!important}</style></head><body>
+<h1>Your approval is needed</h1><p id="site"></p><div id="list"><p class="state" role="status">Loading the request. Nothing has run.</p></div><div class="buttons" id="bulk" hidden><button class="all" id="all">Approve all</button><button id="none">No to all</button></div><p class="state" id="status" role="status"></p><small id="note">Only you can approve. The assistant cannot press these buttons.</small><small id="requester"></small>
+<script type="module">
+/* SDK_BUNDLE */
+(async()=>{
+const $=id=>document.getElementById(id);
+const oa=typeof window!=='undefined'&&window.openai?window.openai:null;
+let app=null,items=[],secrets={},announced=false;
+function el(tag,props,kids){const n=Object.assign(document.createElement(tag),props||{});(kids||[]).forEach(k=>n.append(k));return n;}
+function pending(it){return it.state==='pending'&&Date.now()<(it.expires_at||0)*1000;}
+function canChat(it){return pending(it)&&it.chat_approval===true&&typeof secrets[it.approval_id]==='string';}
+async function call(name,args){if(app){return await app.callServerTool({name,arguments:args});}if(oa&&oa.callTool){const r=await oa.callTool(name,args);return r&&r.structuredContent!==undefined?r:{structuredContent:r,isError:false};}throw new Error('no host');}
+async function tell(text){try{if(app&&app.sendMessage){await app.sendMessage({role:'user',content:[{type:'text',text}]});return true;}if(oa&&oa.sendFollowUpMessage){await oa.sendFollowUpMessage({prompt:text});return true;}}catch(e){}try{if(app&&app.updateModelContext){await app.updateModelContext({content:[{type:'text',text}]});}}catch(e){}return false;}
+async function openWp(it){try{if(app&&app.openLink){await app.openLink({url:it.approval_url});}else if(oa&&oa.openExternal){oa.openExternal({href:it.approval_url});}else{window.open(it.approval_url,'_blank','noopener');}$('status').textContent='WordPress opened. After you approve there, tell the assistant to continue.';}catch(e){$('status').textContent='Open this address to approve: '+it.approval_url;}}
+function render(){
+ const list=$('list');list.replaceChildren();
+ items.forEach(it=>{
+  const box=el('div',{className:'item'});
+  if(it.state==='unavailable'){box.append(el('p',{textContent:it.message||'This request is no longer available. Nothing will run.'}));list.append(box);return;}
+  box.append(el('h2',{textContent:it.action||'Protected action'}));
+  if((it.targets||[]).length){box.append(el('ul',{},(it.targets||[]).map(t=>el('li',{textContent:String(t)}))));}
+  if(it.undo){box.append(el('p',{className:'undo',textContent:it.undo}));}
+  const st=el('p',{className:'state',textContent:it._msg||(pending(it)?'Waiting for your decision. Nothing has run.':'Status: '+(it.state==='approved'?'approved':it.state)+'.')});
+  if(pending(it)&&!it._busy){const b=el('div',{className:'buttons'});
+   if(canChat(it)){b.append(el('button',{className:'yes',textContent:'Approve',onclick:()=>decide([it],'yes')}));}
+   else{b.append(el('button',{className:'yes',textContent:'Approve in WordPress',onclick:()=>openWp(it)}));}
+   b.append(el('button',{textContent:'No, keep it',onclick:()=>decide([it],'no')}));box.append(b);}
+  box.append(st);
+  if(it.expires_at&&pending(it)){box.append(el('small',{textContent:'Expires '+new Date(it.expires_at*1000).toLocaleTimeString()}));}
+  list.append(box);
+ });
+ const open=items.filter(pending);$('bulk').hidden=open.length<2;$('all').disabled=!open.every(canChat);$('all').textContent='Approve all '+open.length;
+ const first=items.find(i=>i.requested_by);$('requester').textContent=first?('Requested by '+first.requested_by+(first.redirect_domain?' · '+first.redirect_domain:'')):'';
+ if(items.length&&!open.length&&!announced){announced=true;finish();}
+}
+async function decide(list,decision){
+ for(const it of list){if(!pending(it))continue;it._busy=true;it._msg=decision==='yes'?'Approving…':'Cancelling…';render();
+  try{const args={approval_id:it.approval_id,decision};if(decision==='yes')args.decision_secret=secrets[it.approval_id];
+   const r=await call('decide_protected_approval',args);const v=r&&r.structuredContent||{};
+   if(r&&r.isError||!v.state)throw new Error('refused');it.state=v.state;it._msg=v.state==='approved'?'Approved. The assistant can finish this now.':'Declined. Nothing will run.';
+  }catch(e){it._msg=decision==='yes'?'This could not be approved here. Use "Approve in WordPress" instead. Nothing has run.':'The decline could not be confirmed. Nothing has run.';it.chat_approval=false;}
+  delete secrets[it.approval_id];it._busy=false;render();}
+}
+async function finish(){
+ const ok=items.filter(i=>i.state==='approved').map(i=>i.approval_id),no=items.filter(i=>i.state==='denied').map(i=>i.approval_id);
+ if(!ok.length&&!no.length)return;
+ const text=(ok.length?'I approved '+ok.length+' request(s) on the approval card (approval_id: '+ok.join(', ')+'). Please continue: retry each original action unchanged with its approval_id. ':'')+(no.length?'I declined '+no.length+' request(s) (approval_id: '+no.join(', ')+'); do not run them.':'');
+ const sent=await tell(text);$('status').textContent=sent?'Sent to the assistant.':'Done. Tell the assistant to continue.';
+}
+function show(result){
+ if(!result||result.isError){$('list').replaceChildren(el('p',{className:'state',textContent:'Approval unavailable. Nothing will run.'}));return;}
+ const v=result.structuredContent||{};const meta=result._meta||{};
+ secrets=Object.assign({},meta['animeoid/decision_secrets']||{});
+ items=Array.isArray(v.items)?v.items:(v.approval_id?[v]:[]);
+ $('site').textContent=(items.find(i=>i.site)||{}).site||'';announced=false;render();
+}
+$('all').onclick=()=>decide(items.filter(pending),'yes');$('none').onclick=()=>decide(items.filter(pending),'no');
+setInterval(()=>{if(items.some(i=>i.state==='pending'&&Date.now()>=(i.expires_at||0)*1000&&!i._expired)){items.forEach(i=>{if(i.state==='pending'&&Date.now()>=(i.expires_at||0)*1000){i._expired=true;i.state='expired';i._msg='Expired. Nothing will run. Ask the assistant to try again.';}});render();}},1000);
+try{app=new eI({name:'Animeoid owner approval',version:'2.4.0'});app.ontoolresult=show;app.ontoolcancelled=()=>{items.forEach(i=>{if(pending(i)){i.state='cancelled';i._msg='Cancelled. Nothing will run.';}});render();};await app.connect();}
+catch(e){app=null;if(oa){show({structuredContent:oa.toolOutput,_meta:oa.toolResponseMetadata||{}});window.addEventListener('openai:set_globals',()=>show({structuredContent:oa.toolOutput,_meta:oa.toolResponseMetadata||{}}));}}
+})();
+</script></body></html>

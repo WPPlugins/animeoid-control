@@ -1,0 +1,201 @@
+/* Values extracted unchanged from the supplied six HTML designs. */
+.animeoid-ui,.animeoid-ui *{box-sizing:border-box}.animeoid-ui [hidden]{display:none!important}.animeoid-ui a{color:#2271b1}.animeoid-ui a:hover{color:#135e96}.animeoid-ui button{font-family:inherit}.animeoid-ui h1,.animeoid-ui h2,.animeoid-ui p{padding:0}.animeoid-ui .animeoid-connect-another{display:inline-flex;align-items:center;text-decoration:none}.animeoid-standalone-body{margin:0;background:#f0f0f1}.animeoid-hidden-fields{display:none}.animeoid-ui .animeoid-table-wrap{overflow-x:auto}.animeoid-ui .animeoid-table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}.animeoid-ui .animeoid-app-button{height:44px;padding:0 14px;border:1px solid #8c8f94;border-radius:8px;background:#fff;color:#b32d2e;font-weight:700;cursor:pointer}.animeoid-ui .animeoid-status{padding:4px 10px;border-radius:999px;background:#edfaef;color:#00590f;font-size:13px;font-weight:700}.animeoid-ui .animeoid-status-broken{background:#fcf3d1;color:#996800}.animeoid-ui .animeoid-message{margin-top:12px;overflow-wrap:anywhere}.animeoid-ui .animeoid-add-form{background:#fff;padding:24px;border:1px solid #dcdcde;border-radius:10px}.animeoid-ui .animeoid-add-form input{max-width:100%;min-height:44px}.animeoid-ui .animeoid-add-form button{min-height:44px;background:#C2402A;color:#fff;border:0;border-radius:8px;padding:0 22px}
+.animeoid-ui .animeoid-s2{flex: 999 1 560px; min-width: 0; padding: 32px 24px 56px}
+.animeoid-ui .animeoid-s3{max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px}
+.animeoid-ui .animeoid-s4{display: flex; flex-direction: column; gap: 8px}
+.animeoid-ui .animeoid-s5{display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #edfaef; color: #00590f; border: 1px solid #b8e6bf; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600}
+.animeoid-ui .animeoid-s6{margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em}
+.animeoid-ui .animeoid-s7{margin: 0; font-size: 16px; color: #50575e; max-width: 640px}
+.animeoid-ui .animeoid-s8{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px}
+.animeoid-ui .animeoid-s9{display: flex; align-items: center; gap: 12px}
+.animeoid-ui .animeoid-s10{width: 32px; height: 32px; border-radius: 50%; border: 2px solid #C2402A; color: #C2402A; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none}
+.animeoid-ui .animeoid-s11{margin: 0; font-size: 20px; font-weight: 700}
+.animeoid-ui .animeoid-s12{font-size: 13px; color: #50575e}
+.animeoid-ui .animeoid-s13{display: flex; flex-wrap: wrap; gap: 10px}
+.animeoid-ui .animeoid-s14{flex: 1 1 320px; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8c8f94; border-radius: 8px; background: #f6f7f7; color: #1d2327; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px}
+.animeoid-ui .animeoid-s15{height: 48px; min-width: 140px; padding: 0 22px; border: 0; border-radius: 8px; background: #C2402A; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer}
+.animeoid-ui .animeoid-s16{display: flex; align-items: center; gap: 8px; font-size: 13px; color: #50575e}
+.animeoid-ui .animeoid-s17{width: 8px; height: 8px; border-radius: 50%; background: #00a32a; flex: none}
+.animeoid-ui .animeoid-s18{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px}
+.animeoid-ui .animeoid-s19{display: flex; flex-wrap: wrap; gap: 8px}
+.animeoid-ui .animeoid-s20{height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; background: #C2402A; color: #ffffff; border: 2px solid #C2402A;}
+.animeoid-ui .animeoid-s21{height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; background: #ffffff; color: #1d2327; border: 2px solid #c3c4c7;}
+.animeoid-ui .animeoid-s22{display: flex; flex-direction: column; gap: 14px}
+.animeoid-ui .animeoid-s23{margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px}
+.animeoid-ui .animeoid-s24{display: flex; flex-wrap: wrap; align-items: center; gap: 14px}
+.animeoid-ui .animeoid-s25{display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 2px solid #1d2327; border-radius: 8px; color: #1d2327; text-decoration: none; font-weight: 700}
+.animeoid-ui .animeoid-s26{height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #1d2327; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer}
+.animeoid-ui .animeoid-s27{font-size: 14px; color: #50575e}
+.animeoid-ui .animeoid-s28{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px}
+.animeoid-ui .animeoid-s29{margin: 0; grid-column: 1 / -1; font-size: 16px; font-weight: 700}
+.animeoid-ui .animeoid-s30{display: flex; flex-direction: column; gap: 4px}
+.animeoid-ui .animeoid-s31{font-size: 15px}
+.animeoid-ui .animeoid-s32{color: #50575e}
+.animeoid-ui .animeoid-s33{width: 8px; height: 8px; border-radius: 50%; background: #00a32a}
+.animeoid-ui .animeoid-s34{padding: 10px 16px; border: 1px solid #c3c4c7; border-radius: 999px; background: #f6f7f7; font-size: 15px}
+.animeoid-ui .animeoid-s35{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px}
+.animeoid-ui .animeoid-s36{height: 44px; padding: 0 18px; border: 2px solid #1d2327; border-radius: 8px; background: #ffffff; color: #1d2327; font-size: 15px; font-weight: 700; cursor: pointer}
+.animeoid-ui .animeoid-s37{overflow-x: auto}
+.animeoid-ui .animeoid-s38{width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px}
+.animeoid-ui .animeoid-s39{text-align: left; color: #50575e; font-size: 13px}
+.animeoid-ui .animeoid-s40{padding: 10px 8px; border-bottom: 1px solid #dcdcde; font-weight: 600}
+.animeoid-ui .animeoid-s41{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)}
+.animeoid-ui .animeoid-s42{width: 8px; height: 8px; border-radius: 50%; background: #8c8f94; flex: none}
+.animeoid-ui .animeoid-s43{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 4px}
+.animeoid-ui .animeoid-s44{margin: 0 0 10px; font-size: 20px; font-weight: 700}
+.animeoid-ui .animeoid-s45{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid #f0f0f1}
+.animeoid-ui .animeoid-s46{display: flex; flex-direction: column}
+.animeoid-ui .animeoid-s47{padding: 4px 12px; border-radius: 999px; background: #edfaef; color: #00590f; font-weight: 700; font-size: 13px}
+.animeoid-ui .animeoid-s48{min-height: 900px; box-sizing: border-box; background: #f0f0f1; color: #1d2327; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; font-size: 15px; line-height: 1.5; display: flex; justify-content: center; padding: 64px 16px}
+.animeoid-ui .animeoid-s49{width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 16px}
+.animeoid-ui .animeoid-s50{text-align: center; font-size: 20px; font-weight: 700}
+.animeoid-ui .animeoid-s51{background: #ffffff; border: 1px solid #dcdcde; border-radius: 12px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px}
+.animeoid-ui .animeoid-s52{display: flex; flex-direction: column; gap: 6px; text-align: center}
+.animeoid-ui .animeoid-s53{margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700}
+.animeoid-ui .animeoid-s54{color: #C2402A}
+.animeoid-ui .animeoid-s55{margin: 0; color: #50575e; font-size: 14px}
+.animeoid-ui .animeoid-s56{color: #1d2327}
+.animeoid-ui .animeoid-s57{display: flex; flex-direction: column; gap: 4px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 8px; padding: 12px 14px; font-size: 14px}
+.animeoid-ui .animeoid-s58{display: flex; justify-content: space-between; gap: 12px}
+.animeoid-ui .animeoid-s59{display: flex; flex-direction: column; gap: 10px}
+.animeoid-ui .animeoid-s60{font-weight: 700}
+.animeoid-ui .animeoid-s61{display: flex; gap: 10px; align-items: flex-start}
+.animeoid-ui .animeoid-s62{flex: none; margin-top: 3px}
+.animeoid-ui .animeoid-s63{display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 8px; background: #C2402A; color: #ffffff; text-decoration: none; font-size: 17px; font-weight: 700}
+.animeoid-ui .animeoid-s64{display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; border: 1px solid #8c8f94; background: #ffffff; color: #1d2327; text-decoration: none; font-size: 15px; font-weight: 600}
+.animeoid-ui .animeoid-s65{margin: 0; text-align: center; color: #50575e; font-size: 13px}
+.animeoid-ui .animeoid-s66{background: #ffffff; border: 1px solid #dcdcde; border-radius: 12px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center}
+.animeoid-ui .animeoid-s67{width: 64px; height: 64px; border-radius: 50%; background: #edfaef; border: 2px solid #b8e6bf; display: flex; align-items: center; justify-content: center}
+.animeoid-ui .animeoid-s68{margin: 0; color: #50575e; font-size: 16px}
+.animeoid-ui .animeoid-s69{width: 100%; box-sizing: border-box; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 8px; padding: 14px; font-size: 15px}
+.animeoid-ui .animeoid-s70{margin: 0}
+.animeoid-ui .animeoid-s71{display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px}
+.animeoid-ui .animeoid-s72{display: flex; flex-direction: column; gap: 6px}
+.animeoid-ui .animeoid-s73{margin: 0; font-size: 16px; color: #50575e}
+.animeoid-ui .animeoid-s74{height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #C2402A; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer}
+.animeoid-ui .animeoid-s75{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 8px 24px 16px}
+.animeoid-ui .animeoid-s76{width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px}
+.animeoid-ui .animeoid-s77{padding: 14px 8px 10px; border-bottom: 1px solid #dcdcde; font-weight: 600}
+.animeoid-ui .animeoid-s78{display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px}
+.animeoid-ui .animeoid-s79{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px}
+.animeoid-ui .animeoid-s80{padding: 14px 8px; border-bottom: 1px solid #f0f0f1; font-weight: 700}
+.animeoid-ui .animeoid-s81{padding: 14px 8px; border-bottom: 1px solid #f0f0f1}
+.animeoid-ui .animeoid-s82{padding: 14px 8px; border-bottom: 1px solid #f0f0f1; text-align: right}
+.animeoid-ui .animeoid-s83{height: 44px; padding: 0 14px; border: 1px solid #8c8f94; border-radius: 8px; background: #ffffff; color: #b32d2e; font-size: 14px; font-weight: 600; cursor: pointer}
+.animeoid-ui .animeoid-s84{padding: 16px 8px; border-bottom: 1px solid #f0f0f1; font-weight: 700}
+.animeoid-ui .animeoid-s85{padding: 16px 8px; border-bottom: 1px solid #f0f0f1}
+.animeoid-ui .animeoid-s86{display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #edfaef; color: #00590f; font-weight: 700; font-size: 13px}
+.animeoid-ui .animeoid-s87{width: 7px; height: 7px; border-radius: 50%; background: #00a32a}
+.animeoid-ui .animeoid-s88{padding: 16px 8px; border-bottom: 1px solid #f0f0f1; text-align: right}
+.animeoid-ui .animeoid-s89{height: 44px; padding: 0 14px; border: 1px solid #8c8f94; border-radius: 8px; background: #ffffff; color: #1d2327; font-size: 14px; cursor: pointer}
+.animeoid-ui .animeoid-s90{background: #fcf9e8}
+.animeoid-ui .animeoid-s91{display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #fcf0d4; color: #6e4b00; font-weight: 700; font-size: 13px}
+.animeoid-ui .animeoid-s92{width: 7px; height: 7px; border-radius: 50%; background: #996800}
+.animeoid-ui .animeoid-s93{height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #1d2327; color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer}
+.animeoid-ui.animeoid-s1{background: #f0f0f1; color: #1d2327; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; font-size: 14px; line-height: 1.5}
+.animeoid-ui.animeoid-s2{flex: 999 1 560px; min-width: 0; padding: 32px 24px 56px}
+.animeoid-ui.animeoid-s3{max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px}
+.animeoid-ui.animeoid-s4{display: flex; flex-direction: column; gap: 8px}
+.animeoid-ui.animeoid-s5{display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #edfaef; color: #00590f; border: 1px solid #b8e6bf; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600}
+.animeoid-ui.animeoid-s6{margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em}
+.animeoid-ui.animeoid-s7{margin: 0; font-size: 16px; color: #50575e; max-width: 640px}
+.animeoid-ui.animeoid-s8{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px}
+.animeoid-ui.animeoid-s9{display: flex; align-items: center; gap: 12px}
+.animeoid-ui.animeoid-s10{width: 32px; height: 32px; border-radius: 50%; border: 2px solid #C2402A; color: #C2402A; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none}
+.animeoid-ui.animeoid-s11{margin: 0; font-size: 20px; font-weight: 700}
+.animeoid-ui.animeoid-s12{font-size: 13px; color: #50575e}
+.animeoid-ui.animeoid-s13{display: flex; flex-wrap: wrap; gap: 10px}
+.animeoid-ui.animeoid-s14{flex: 1 1 320px; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8c8f94; border-radius: 8px; background: #f6f7f7; color: #1d2327; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px}
+.animeoid-ui.animeoid-s15{height: 48px; min-width: 140px; padding: 0 22px; border: 0; border-radius: 8px; background: #C2402A; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer}
+.animeoid-ui.animeoid-s16{display: flex; align-items: center; gap: 8px; font-size: 13px; color: #50575e}
+.animeoid-ui.animeoid-s17{width: 8px; height: 8px; border-radius: 50%; background: #00a32a; flex: none}
+.animeoid-ui.animeoid-s18{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px}
+.animeoid-ui.animeoid-s19{display: flex; flex-wrap: wrap; gap: 8px}
+.animeoid-ui.animeoid-s20{height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; background: #C2402A; color: #ffffff; border: 2px solid #C2402A;}
+.animeoid-ui.animeoid-s21{height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; background: #ffffff; color: #1d2327; border: 2px solid #c3c4c7;}
+.animeoid-ui.animeoid-s22{display: flex; flex-direction: column; gap: 14px}
+.animeoid-ui.animeoid-s23{margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px}
+.animeoid-ui.animeoid-s24{display: flex; flex-wrap: wrap; align-items: center; gap: 14px}
+.animeoid-ui.animeoid-s25{display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border: 2px solid #1d2327; border-radius: 8px; color: #1d2327; text-decoration: none; font-weight: 700}
+.animeoid-ui.animeoid-s26{height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #1d2327; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer}
+.animeoid-ui.animeoid-s27{font-size: 14px; color: #50575e}
+.animeoid-ui.animeoid-s28{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px}
+.animeoid-ui.animeoid-s29{margin: 0; grid-column: 1 / -1; font-size: 16px; font-weight: 700}
+.animeoid-ui.animeoid-s30{display: flex; flex-direction: column; gap: 4px}
+.animeoid-ui.animeoid-s31{font-size: 15px}
+.animeoid-ui.animeoid-s32{color: #50575e}
+.animeoid-ui.animeoid-s33{width: 8px; height: 8px; border-radius: 50%; background: #00a32a}
+.animeoid-ui.animeoid-s34{padding: 10px 16px; border: 1px solid #c3c4c7; border-radius: 999px; background: #f6f7f7; font-size: 15px}
+.animeoid-ui.animeoid-s35{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px}
+.animeoid-ui.animeoid-s36{height: 44px; padding: 0 18px; border: 2px solid #1d2327; border-radius: 8px; background: #ffffff; color: #1d2327; font-size: 15px; font-weight: 700; cursor: pointer}
+.animeoid-ui.animeoid-s37{overflow-x: auto}
+.animeoid-ui.animeoid-s38{width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px}
+.animeoid-ui.animeoid-s39{text-align: left; color: #50575e; font-size: 13px}
+.animeoid-ui.animeoid-s40{padding: 10px 8px; border-bottom: 1px solid #dcdcde; font-weight: 600}
+.animeoid-ui.animeoid-s41{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)}
+.animeoid-ui.animeoid-s42{width: 8px; height: 8px; border-radius: 50%; background: #8c8f94; flex: none}
+.animeoid-ui.animeoid-s43{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 4px}
+.animeoid-ui.animeoid-s44{margin: 0 0 10px; font-size: 20px; font-weight: 700}
+.animeoid-ui.animeoid-s45{display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid #f0f0f1}
+.animeoid-ui.animeoid-s46{display: flex; flex-direction: column}
+.animeoid-ui.animeoid-s47{padding: 4px 12px; border-radius: 999px; background: #edfaef; color: #00590f; font-weight: 700; font-size: 13px}
+.animeoid-ui.animeoid-s48{min-height: 900px; box-sizing: border-box; background: #f0f0f1; color: #1d2327; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; font-size: 15px; line-height: 1.5; display: flex; justify-content: center; padding: 64px 16px}
+.animeoid-ui.animeoid-s49{width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 16px}
+.animeoid-ui.animeoid-s50{text-align: center; font-size: 20px; font-weight: 700}
+.animeoid-ui.animeoid-s51{background: #ffffff; border: 1px solid #dcdcde; border-radius: 12px; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px}
+.animeoid-ui.animeoid-s52{display: flex; flex-direction: column; gap: 6px; text-align: center}
+.animeoid-ui.animeoid-s53{margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700}
+.animeoid-ui.animeoid-s54{color: #C2402A}
+.animeoid-ui.animeoid-s55{margin: 0; color: #50575e; font-size: 14px}
+.animeoid-ui.animeoid-s56{color: #1d2327}
+.animeoid-ui.animeoid-s57{display: flex; flex-direction: column; gap: 4px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 8px; padding: 12px 14px; font-size: 14px}
+.animeoid-ui.animeoid-s58{display: flex; justify-content: space-between; gap: 12px}
+.animeoid-ui.animeoid-s59{display: flex; flex-direction: column; gap: 10px}
+.animeoid-ui.animeoid-s60{font-weight: 700}
+.animeoid-ui.animeoid-s61{display: flex; gap: 10px; align-items: flex-start}
+.animeoid-ui.animeoid-s62{flex: none; margin-top: 3px}
+.animeoid-ui.animeoid-s63{display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 8px; background: #C2402A; color: #ffffff; text-decoration: none; font-size: 17px; font-weight: 700}
+.animeoid-ui.animeoid-s64{display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; border: 1px solid #8c8f94; background: #ffffff; color: #1d2327; text-decoration: none; font-size: 15px; font-weight: 600}
+.animeoid-ui.animeoid-s65{margin: 0; text-align: center; color: #50575e; font-size: 13px}
+.animeoid-ui.animeoid-s66{background: #ffffff; border: 1px solid #dcdcde; border-radius: 12px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center}
+.animeoid-ui.animeoid-s67{width: 64px; height: 64px; border-radius: 50%; background: #edfaef; border: 2px solid #b8e6bf; display: flex; align-items: center; justify-content: center}
+.animeoid-ui.animeoid-s68{margin: 0; color: #50575e; font-size: 16px}
+.animeoid-ui.animeoid-s69{width: 100%; box-sizing: border-box; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 8px; padding: 14px; font-size: 15px}
+.animeoid-ui.animeoid-s70{margin: 0}
+.animeoid-ui.animeoid-s71{display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px}
+.animeoid-ui.animeoid-s72{display: flex; flex-direction: column; gap: 6px}
+.animeoid-ui.animeoid-s73{margin: 0; font-size: 16px; color: #50575e}
+.animeoid-ui.animeoid-s74{height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #C2402A; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer}
+.animeoid-ui.animeoid-s75{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 8px 24px 16px}
+.animeoid-ui.animeoid-s76{width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px}
+.animeoid-ui.animeoid-s77{padding: 14px 8px 10px; border-bottom: 1px solid #dcdcde; font-weight: 600}
+.animeoid-ui.animeoid-s78{display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px}
+.animeoid-ui.animeoid-s79{background: #ffffff; border: 1px solid #dcdcde; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 6px}
+.animeoid-ui.animeoid-s80{padding: 14px 8px; border-bottom: 1px solid #f0f0f1; font-weight: 700}
+.animeoid-ui.animeoid-s81{padding: 14px 8px; border-bottom: 1px solid #f0f0f1}
+.animeoid-ui.animeoid-s82{padding: 14px 8px; border-bottom: 1px solid #f0f0f1; text-align: right}
+.animeoid-ui.animeoid-s83{height: 44px; padding: 0 14px; border: 1px solid #8c8f94; border-radius: 8px; background: #ffffff; color: #b32d2e; font-size: 14px; font-weight: 600; cursor: pointer}
+.animeoid-ui.animeoid-s84{padding: 16px 8px; border-bottom: 1px solid #f0f0f1; font-weight: 700}
+.animeoid-ui.animeoid-s85{padding: 16px 8px; border-bottom: 1px solid #f0f0f1}
+.animeoid-ui.animeoid-s86{display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #edfaef; color: #00590f; font-weight: 700; font-size: 13px}
+.animeoid-ui.animeoid-s87{width: 7px; height: 7px; border-radius: 50%; background: #00a32a}
+.animeoid-ui.animeoid-s88{padding: 16px 8px; border-bottom: 1px solid #f0f0f1; text-align: right}
+.animeoid-ui.animeoid-s89{height: 44px; padding: 0 14px; border: 1px solid #8c8f94; border-radius: 8px; background: #ffffff; color: #1d2327; font-size: 14px; cursor: pointer}
+.animeoid-ui.animeoid-s90{background: #fcf9e8}
+.animeoid-ui.animeoid-s91{display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #fcf0d4; color: #6e4b00; font-weight: 700; font-size: 13px}
+.animeoid-ui.animeoid-s92{width: 7px; height: 7px; border-radius: 50%; background: #996800}
+.animeoid-ui.animeoid-s93{height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #1d2327; color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer}
+@media(max-width:600px){.animeoid-ui .animeoid-responsive-grid{grid-template-columns:1fr}.animeoid-ui.animeoid-standalone{min-height:100vh;padding:32px 12px}.animeoid-ui main{padding-left:16px!important;padding-right:16px!important}.animeoid-ui section{min-width:0}.animeoid-ui #animeoid-mcp-link{flex-basis:100%;width:100%}.animeoid-ui [data-animeoid-copy]{width:100%}.animeoid-ui h1{overflow-wrap:anywhere}.animeoid-ui .animeoid-standalone{padding:32px 12px}.animeoid-ui table{min-width:520px}}
+
+.animeoid-ui [data-animeoid-tab][aria-selected="true"]{background:#C2402A;color:#fff;border:2px solid #C2402A}.animeoid-ui [data-animeoid-tab][aria-selected="false"]{background:#fff;color:#1d2327;border:2px solid #c3c4c7}.animeoid-ui .animeoid-test-connected{background:#00590f}
+
+.animeoid-ui.animeoid-error-page{min-height:100vh;background:#f0f0f1;color:#1d2327;font:15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,sans-serif;display:flex;justify-content:center;padding:64px 16px}.animeoid-error-page main{width:100%;max-width:460px;height:max-content;padding:32px 28px;border:1px solid #dcdcde;border-radius:12px;background:#fff}
+
+.animeoid-classic-setup{margin:24px auto;padding:24px;max-width:1000px;box-sizing:border-box;background:#fff;border:1px solid #ddd;border-radius:12px}.animeoid-code-label{display:block;font-weight:600;margin:12px 0 8px}.animeoid-code-input{display:block;box-sizing:border-box;width:100%;max-width:420px;font:16px monospace;padding:12px;border:1px solid #bbb;border-radius:6px}.animeoid-code-help{font-size:13px;color:#555}.animeoid-code-button{background:#C2402A;color:white;border:0;border-radius:6px;padding:12px 20px;cursor:pointer}
+.animeoid-form-error{background:#fdecea;color:#8a1c12;border:1px solid #f1aea6;border-radius:6px;padding:10px 12px;margin:0 0 14px;font-weight:600}
+.animeoid-code-box{margin:0 0 16px}
+.animeoid-code-input{min-height:48px;letter-spacing:.04em;text-transform:uppercase}
+.animeoid-s63,.animeoid-s64{width:100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.animeoid-busy{opacity:.75;cursor:progress}
+.animeoid-return{max-width:560px;margin:48px auto;padding:0 16px;text-align:center}
+.animeoid-return .animeoid-return-link{display:inline-flex;padding:0 24px;margin-top:8px}
